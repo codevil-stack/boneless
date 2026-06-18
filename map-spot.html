@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boneless Skateboard - Map Spot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
+
+    <nav class="bg-black backdrop-blur-md sticky top-0 z-50 shadow-2xl py-2">
+        <div class="max-w-4xl mx-auto pl-4 pr-4 flex flex-row items-center justify-between gap-4">
+
+            <div class="flex items-center flex-shrink-0">
+                <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                    class="h-14 w-auto object-contain contrast-125" />
+            </div>
+
+            <div class="flex flex-col items-end gap-2 flex-grow max-w-md">
+                <div class="flex items-center gap-2 text-white text-lg">
+                    <span
+                        class="text-zinc-400 font-bold italic uppercase text-[10px] tracking-wider pr-1">/map-spot</span>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-instagram italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-youtube italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-x-twitter italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-regular fa-envelope italic font-black"></i></a>
+                </div>
+
+                <div class="w-full flex flex-row items-center justify-end gap-2">
+                    <div
+                        class="flex items-center w-full max-w-[180px] h-6 border border-zinc-500 bg-white px-1.5 shadow-[2px_2px_0px_0px_rgba(255,255,255,0.1)]">
+                        <input type="text" placeholder="Search..."
+                            class="w-full bg-white text-black font-bold text-[9px] py-1 uppercase tracking-wider outline-none placeholder-zinc-400" />
+                    </div>
+                    <a href="index.html"
+                        class="flex items-center justify-center h-6 text-[10px] text-zinc-800 italic font-bold uppercase border border-zinc-500 px-2.5 bg-white hover:bg-zinc-200 transition-colors flex-shrink-0">&lt;
+                        back</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center">
+        <div class="w-full max-w-4xl flex flex-col gap-1">
+
+            <div
+                class="w-full bg-[url('img/texture/texture2.webp')] bg-cover bg-center border-2 border-zinc-800 p-2 md:p-4">
+                <div class="w-full bg-black border border-black md:p-6">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-1 items-start">
+
+                        <div class="space-y-4 bg-white border-1 border-black p-2">
+
+
+                            <div class="space-y-1">
+                                <label for="cityInput"
+                                    class="block text-[11px] font-bold uppercase tracking-wider text-zinc-800">Pilih
+                                    Wilayah:</label>
+                                <select id="cityInput"
+                                    class="w-full bg-black text-white font-bold p-2 text-xs border-2 border-zinc-100 outline-none rounded-none">
+                                    <option value="all" selected>Semua Kota</option>
+                                    <option value="jakarta">Jakarta</option>
+                                    <option value="bandung">Bandung</option>
+                                    <option value="surabaya">Surabaya</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label for="typeInput"
+                                    class="block text-[11px] font-bold uppercase tracking-wider text-zinc-800">Jenis
+                                    Rintangan / Spot:</label>
+                                <select id="typeInput"
+                                    class="w-full bg-black text-white font-bold p-2 text-xs outline-none rounded-none">
+                                    <option value="all" selected>Semua Jenis</option>
+                                    <option value="skatepark">Official Skatepark</option>
+                                    <option value="street">Street Spot (Ledge, Stairs, Gap)</option>
+                                </select>
+                            </div>
+
+                            <button onclick="searchSpots()"
+                                class="w-full font-black italic uppercase text-xs tracking-widest text-white bg-black hover:bg-zinc-600 p-2.5 transition-colors">
+                                Cari Lokasi Spot →
+                            </button>
+                        </div>
+
+                        <div class="p-1 bg-white min-h-[310px] max-h-[400px] overflow-y-auto flex flex-col gap-2"
+                            id="resultContainer">
+
+                            <div id="placeholderState"
+                                class="flex flex-col items-center justify-center h-full py-24 text-center space-y-3">
+                                <img src="img/logo/Boneless1.png" class="w-[200px] mx-auto object-contain animate-pluse"
+                                    alt="Loading..." />
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-800">Menunggu
+                                    Pilihan Spot...</p>
+                            </div>
+
+                            <div id="spotsList" class="hidden flex flex-col gap-2 w-full"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="w-full bg-zinc-100 p-2">
+                <h4 class="text-[12px] font-black uppercase tracking-wider bg-black px-2 italic text-zinc-100"> Etika
+                    Skena Jalanan (Street Manners):</h4>
+                <p class="text-[12px] md:text-xs text-zinc-700 leading-relaxed font-medium mt-1.5 italic pb-9">
+                    Kalau lu hunting di street spot publik, pastiin tetep jaga sopan santun. Jangan ngerusak fasilitas
+                    umum secara sengaja, bawa pulang sampah logistik lu, dan kalau diusir sama sekuriti setempat, pindah
+                    dengan damai. Respect the locals!
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-4 mt-auto">
+        <!-- CONTAINER UTAMA (Satu Baris Flex) -->
+        <div class="max-w-4xl mx-auto pl-4 pr-4 flex flex-row items-center justify-between gap-4">
+
+            <!-- SISI KIRI: COPYRIGHT / IDENTITAS BRAND -->
+            <div class="flex flex-col items-start justify-center flex-shrink-0">
+                <div class="flex items-center flex-shrink-0">
+                    <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                        class="h-11 md:h-14 w-auto object-contain contrast-125" />
+                </div>
+                <span class="text-zinc-500 font-medium text-[9px] tracking-wide uppercase">© 2026 All Rights
+                    Reserved</span>
+            </div>
+
+            <!-- SISI KANAN: NUMPUK 2 TINGKAT (Mini Menu di atas, Kategori di bawah) -->
+            <div class="flex flex-col items-end gap-1 flex-grow max-w-md">
+
+                <!-- TINGKAT ATAS: MINI NAVIGASI LINKS -->
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                    <a href="news.html" class="hover:text-white transition-colors">News</a>
+                    <a href="history.html" class="hover:text-white transition-colors">Archive</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">HOF</a>
+                </div>
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">video</a>
+                    <a href="news.html" class="hover:text-white transition-colors">skatepark</a>
+                    <a href="history.html" class="hover:text-white transition-colors">spot</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">tool</a>
+                </div>
+
+
+                <!-- TINGKAT BAWAH: PENANDA SUB-KATEGORI -->
+                <div class="flex flex-row items-center justify-end">
+                    <span class="text-zinc-800 bg-white px-1 font-black italic uppercase text-[10px] tracking-widest">
+                        /map-spot
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Database data spot mentah lokal
+        const spotDatabase = [
+            {
+                name: "Kalijodo Skatepark",
+                city: "jakarta",
+                type: "skatepark",
+                obstacle: "Full Bowl, Street Course, Quarter Pipe",
+                security: "Aman (Fasilitas Publik Resmi)",
+                mapsLink: "https://maps.google.com/?q=Kalijodo+Skatepark+Jakarta"
+            },
+            {
+                name: "Gedung DPR/MPR Ledge Set",
+                city: "jakarta",
+                type: "street",
+                obstacle: "3-Flat-3 Stairs, Hubba Ledge, Smooth Marble",
+                security: "Rawan Satpam (Hunting Malam Lebih Aman)",
+                mapsLink: "https://maps.google.com/?q=Gedung+DPR+MPR+Jakarta"
+            },
+            {
+                name: "Pasupati Skatepark",
+                city: "bandung",
+                type: "skatepark",
+                obstacle: "Funbox, Grind Rail, Mini Spine",
+                security: "Aman Total (Spot Kolong Jembatan)",
+                mapsLink: "https://maps.google.com/?q=Taman+Jomblo+Pasupati+Bandung"
+            },
+            {
+                name: "Saparua Street Spot",
+                city: "bandung",
+                type: "street",
+                obstacle: "Manual Pad, Low Rail, Banks",
+                security: "Kondisional (Ramai kalau Sore)",
+                mapsLink: "https://maps.google.com/?q=GOR+Saparua+Bandung"
+            },
+            {
+                name: "Ketabang Skatepark",
+                city: "surabaya",
+                type: "skatepark",
+                obstacle: "Big Vert Ramp, Launch Ramp, Flat Rails",
+                security: "Aman (Pusat Skena Sby)",
+                mapsLink: "https://maps.google.com/?q=Ketabang+Skate+and+BMX+Park+Surabaya"
+            }
+        ];
+
+        function searchSpots() {
+            const cityFilter = document.getElementById('cityInput').value;
+            const typeFilter = document.getElementById('typeInput').value;
+
+            const placeholderState = document.getElementById('placeholderState');
+            const spotsList = document.getElementById('spotsList');
+
+            // 1. Bersihkan list lama & paksa placeholder state muncul kembali buat loading
+            spotsList.innerHTML = "";
+            spotsList.classList.add('hidden');
+            placeholderState.classList.remove('hidden');
+
+            // 2. Pasang animasi loading brutal di dalam placeholder
+            placeholderState.innerHTML = `
+         <img src="img/logo/Boneless1.png" class="w-[200px] mx-auto object-contain animate-spin" alt="Loading..." />
+    `;
+
+            // 3. Set timer (delay) selama 1.2 detik (1200 milidetik) baru keluarin hasilnya
+            setTimeout(() => {
+
+                // Lakukan penyaringan (filter) data
+                const filteredSpots = spotDatabase.filter(spot => {
+                    const matchCity = (cityFilter === 'all' || spot.city === cityFilter);
+                    const matchType = (typeFilter === 'all' || spot.type === typeFilter);
+                    return matchCity && matchType;
+                });
+
+                // Jika hasil filter kosong / spot tidak ditemukan
+                if (filteredSpots.length === 0) {
+                    placeholderState.innerHTML = `
+                <i class="fa-solid fa-triangle-exclamation text-2xl text-zinc-600 animate-bounce"></i>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-500">Spot belum ter-mapping, cari kombinasi lain bro!</p>
+            `;
+                    return;
+                }
+
+                // Sembunyikan loading placeholder, tampilkan list kartu
+                placeholderState.classList.add('hidden');
+                spotsList.classList.remove('hidden');
+
+                // Loop untuk cetak kartu spot
+                filteredSpots.forEach(spot => {
+                    const spotCard = document.createElement('div');
+                    spotCard.className = "w-full bg-white border border-zinc-700 p-3 flex flex-col justify-between gap-3 shadow-[2px_2px_0px_0px_rgba(255,255,255,0.05)] animate-[fadeIn_0.2s_ease-out]";
+
+                    spotCard.innerHTML = `
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-black text-xs md:text-sm text-white bg-black italic px-2 tracking-wide uppercase">${spot.name}</h3>
+                        <span class="text-[8px] font-black uppercase px-1.5 py-0.5 ${spot.type === 'skatepark' ? 'bg-black text-white' : 'bg-zinc-700 text-white'}">${spot.type}</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-800 font-medium"><strong class="text-zinc-600">Rintangan:</strong> ${spot.obstacle}</p>
+                    <p class="text-[10px] text-zinc-800 font-medium"><strong class="text-zinc-600">Status Keamanan:</strong> ${spot.security}</p>
+                </div>
+                <div class="w-full text-right pt-2">
+                    <a href="${spot.mapsLink}" target="_blank" class="inline-block bg-white text-black font-black text-[9px] uppercase tracking-wider px-3 py-1 border border-white hover:bg-black hover:text-white hover:border-white transition-all">
+                        Gas ke Lokasi <i class="fa-solid fa-arrow-up-right-from-square text-[8px] ml-1"></i>
+                    </a>
+                </div>
+            `;
+                    spotsList.appendChild(spotCard);
+                });
+
+            }, 3200); // <-- Angka ini durasi loadingnya (1200ms = 1.2 detik)
+        }
+    </script>
+</body>
+
+</html>

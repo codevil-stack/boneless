@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boneless Skateboard - Size Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR SINKRON -->
+    <nav class="bg-black backdrop-blur-md sticky top-0 z-50 shadow-2xl py-2">
+        <div class="max-w-4xl mx-auto pl-4 pr-4 flex flex-row items-center justify-between gap-4">
+
+            <div class="flex items-center flex-shrink-0">
+                <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                    class="h-14 w-auto object-contain contrast-125" />
+            </div>
+
+            <div class="flex flex-col items-end gap-2 flex-grow max-w-md">
+                <div class="flex items-center gap-2 text-white text-lg">
+                    <span class="text-zinc-400 font-bold italic uppercase text-[10px] tracking-wider pr-1">/size-</span>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-instagram italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-youtube italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-brands fa-x-twitter italic font-black"></i></a>
+                    <a href="#" class="hover:opacity-50 transition-opacity"><i
+                            class="fa-regular fa-envelope italic font-black"></i></a>
+                </div>
+
+                <div class="w-full flex flex-row items-center justify-end gap-2">
+                    <div
+                        class="flex items-center w-full max-w-[180px] h-6 border border-zinc-500 bg-white px-1.5 shadow-[2px_2px_0px_0px_rgba(255,255,255,0.1)]">
+                        <input type="text" placeholder="Search..."
+                            class="w-full bg-white text-black font-bold text-[9px] py-1 uppercase tracking-wider outline-none placeholder-zinc-400" />
+                    </div>
+                    <a href="index.html"
+                        class="flex items-center justify-center h-6 text-[10px] text-zinc-800 italic font-bold uppercase border border-zinc-500 px-2.5 bg-white hover:bg-zinc-200 transition-colors flex-shrink-0">&lt;
+                        back</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT (TEMA BRUTALIST FIGURA) -->
+    <main class="flex-grow flex flex-col items-center justify-center p-0">
+        <div class="w-full max-w-4xl flex flex-col gap-1">
+
+            <!-- FIGURA UTAMA KONTEN -->
+            <div
+                class="w-full bg-[url('img/texture/texture2.webp')] bg-cover bg-center border-2 border-black p-2 md:p-4">
+                <div class="w-full bg-black border-2 border-black p-1 md:p-6">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-start">
+
+                        <!-- KIRI: FORM DATA INPUT (KETIK & PILIHAN) -->
+                        <div class="space-y-4 bg-white p-2">
+
+                            <!-- MANUAL KETIK: TINGGI BADAN -->
+                            <div class="space-y-1">
+                                <label for="heightInput"
+                                    class="block text-[11px] font-bold uppercase tracking-wider text-zinc-800">Tinggi
+                                    Badan Lu (CM):</label>
+                                <input type="number" id="heightInput" placeholder="Contoh: 172"
+                                    class="w-full bg-black text-white font-bold p-2 text-xs outline-none" />
+                            </div>
+
+                            <!-- MANUAL KETIK: UKURAN SEPATU -->
+                            <div class="space-y-1">
+                                <label for="shoeInput"
+                                    class="block text-[11px] font-bold uppercase tracking-wider text-zinc-800">Ukuran
+                                    Sepatu (EU):</label>
+                                <input type="number" id="shoeInput" placeholder="Contoh: 42"
+                                    class="w-full bg-black text-white font-bold p-2 text-xs outline-none" />
+                            </div>
+
+                            <!-- OPSI PILIHAN: STYLE MAIN -->
+                            <div class="space-y-1">
+                                <label for="styleInput"
+                                    class="block text-[11px] font-bold uppercase tracking-wider text-zinc-800">Gaya
+                                    Bermain Dominan:</label>
+                                <select id="styleInput"
+                                    class="w-full bg-black text-white font-bold p-2 text-xs outline-none rounded-none">
+                                    <option value="street" selected>Technical Street (Flip, Rail, Ledge)</option>
+                                    <option value="allround">All-Round / Campuran (Street & Park)</option>
+                                    <option value="transition">Transition (Bowl, Pool, Vert Ramp)</option>
+                                </select>
+                            </div>
+
+                            <!-- BUTTON BRUTALIST -->
+                            <button onclick="calculateSize()"
+                                class="w-full font-black uppercase text-xs tracking-widest text-white italic bg-black hover:bg-zinc-700 p-2.5 transition-colors">
+                                Hitung Ukuran Papan →
+                            </button>
+                        </div>
+
+                        <!-- KANAN: KOTAK HASIL REKOMENDASI -->
+                        <div class="p-4 bg-white min-h-[310px] flex flex-col justify-between" id="resultBox">
+
+                            <!-- STATE AWAL (TUNGGU INPUT) -->
+                            <div id="placeholderState"
+                                class="flex flex-col items-center justify-center h-full py-16 text-center space-y-3">
+                                <img src="img/logo/Boneless1.png" class="w-[200px] mx-auto object-contain animate-pluse"
+                                    alt="Loading..." />
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-900">Menunggu Input
+                                    Data...</p>
+                            </div>
+
+                            <!-- STATE SETELAH DIHITUNG -->
+                            <div id="resultState" class="hidden space-y-4 animate-[fadeIn_0.3s_ease-out] space-y-4">
+                                <div class="space-y-1">
+                                    <span
+                                        class="text-[10px] font-black uppercase bg-zinc-100 text-black px-2 py-0.5 tracking-wider">Rekomendasi
+                                        Lebar</span>
+                                    <div class="text-4xl md:text-5xl font-black tracking-tighter text-black"
+                                        id="recommendedSize">8.0" - 8.125"</div>
+                                </div>
+
+                                <div class="pt-1 space-y-1">
+                                    <span class="text-[11px] font-black uppercase tracking-wider text-zinc-800 block">
+                                        ☠︎︎ Alasan Analisis:</span>
+                                    <p class="text-zinc-700 text-[11px] md:text-xs leading-relaxed text-justify italic"
+                                        id="analysisText">
+                                        Pilihan ini didasarkan pada kombinasi postur badan dan preferensi gaya main lu
+                                        agar seimbang.
+                                    </p>
+                                </div>
+
+                                <div class="bg-black border border-zinc-700 p-2.5">
+                                    <span
+                                        class="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Saran
+                                        Setup Tambahan:</span>
+                                    <p class="text-[11px] font-bold text-zinc-300 mt-0.5" id="setupText">
+                                        Gunakan truck ukuran pas sejajar dengan lebar deck ini.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="text-[9px] uppercase tracking-widest text-zinc-500 font-bold pt-2">
+                                *Hasil bersifat rekomendasi presisi dasar.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TEKS INFORMASI BAWAH -->
+            <div class="w-full bg-zinc-100 p-2">
+                <h4 class="text-[12px] bg-black px-2 italic font-black uppercase tracking-wider text-zinc-100">Kenapa
+                    Lebar Papan Penting?
+                </h4>
+                <p class="text-[12px] md:text-xs text-zinc-800 leading-relaxed font-medium mt-1.5">
+                    Lebar deck diukur dalam satuan inci (inch). Selisih kecil seperti 0.125" bisa sangat merubah
+                    sensitivitas papan saat berputar di udara ataupun tingkat kestabilan kaki lu saat menahan hentakan
+                    keras sewaktu mendarat.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER SINKRON -->
+    <footer class="bg-black text-white py-4 mt-auto">
+        <!-- CONTAINER UTAMA (Satu Baris Flex) -->
+        <div class="max-w-4xl mx-auto pl-4 pr-4 flex flex-row items-center justify-between gap-4">
+
+            <!-- SISI KIRI: COPYRIGHT / IDENTITAS BRAND -->
+            <div class="flex flex-col items-start justify-center flex-shrink-0">
+                <div class="flex items-center flex-shrink-0">
+                    <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                        class="h-11 md:h-14 w-auto object-contain contrast-125" />
+                </div>
+                <span class="text-zinc-500 font-medium text-[9px] tracking-wide uppercase">© 2026 All Rights
+                    Reserved</span>
+            </div>
+
+            <!-- SISI KANAN: NUMPUK 2 TINGKAT (Mini Menu di atas, Kategori di bawah) -->
+            <div class="flex flex-col items-end gap-1 flex-grow max-w-md">
+
+                <!-- TINGKAT ATAS: MINI NAVIGASI LINKS -->
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                    <a href="news.html" class="hover:text-white transition-colors">News</a>
+                    <a href="history.html" class="hover:text-white transition-colors">Archive</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">HOF</a>
+                </div>
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">video</a>
+                    <a href="news.html" class="hover:text-white transition-colors">skatepark</a>
+                    <a href="history.html" class="hover:text-white transition-colors">spot</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">tool</a>
+                </div>
+
+
+                <!-- TINGKAT BAWAH: PENANDA SUB-KATEGORI -->
+                <div class="flex flex-row items-center justify-end">
+                    <span class="text-zinc-800 bg-white px-1 font-black italic uppercase text-[10px] tracking-widest">
+                        /size-finder
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- LOGIK KODE JAVASCRIPT RE-ADJUSTED -->
+    <script>
+        function calculateSize() {
+            // Ambil data angka dan pilihan dari DOM
+            const height = parseFloat(document.getElementById('heightInput').value);
+            const shoe = parseFloat(document.getElementById('shoeInput').value);
+            const style = document.getElementById('styleInput').value;
+
+            const placeholderState = document.getElementById('placeholderState');
+            const resultState = document.getElementById('resultState');
+            const recommendedSize = document.getElementById('recommendedSize');
+            const analysisText = document.getElementById('analysisText');
+            const setupText = document.getElementById('setupText');
+
+            // Validasi sederhana jika form belum diketik lengkap
+            if (!height || !shoe) {
+                alert("Woi bro, tinggi badan sama ukuran sepatu diketik dulu angkanya! wkwk");
+                return;
+            }
+
+            // 1. Paksa box kanan balik ke kondisi placeholder & pasang animasi loading brutal
+            resultState.classList.add('hidden');
+            placeholderState.classList.remove('hidden');
+
+            // Lu bisa ganti 'fa-skull' di bawah jadi 'fa-star' atau 'fa-skull-crossbones' sesuai selera lu kemarin
+            placeholderState.innerHTML = `
+        <img src="img/logo/Boneless1.png" class="w-[200px] mx-auto object-contain animate-spin" alt="Loading..." />
+        <p class="text-[11px] font-black uppercase tracking-widest text-zinc-300 animate-pulse">ANALYZING SPECS...</p>
+    `;
+
+            // 2. Set jeda waktu (delay) selama 1.2 detik (1200ms) baru kalkulasi aslinya jalan
+            setTimeout(() => {
+                let sizeResult = "";
+                let analysisResult = "";
+                let setupResult = "";
+
+                // Logika baru berbasis angka manual input
+                if (height < 160 || shoe <= 39) {
+                    sizeResult = '7.5" - 7.75"';
+                    analysisResult = "Postur badan atau ukuran sepatu lu cenderung ramping. Memakai deck ukuran kecil ini bikin lu gak bakal keberatan pas nge-pop papan, serta sangat enteng buat melatih kombinasi flip trik dasar.";
+                    setupResult = "Rekomendasi Truck: Independent 129 / Venture 5.0 / Thunder 145. Roda: 50mm - 52mm.";
+                }
+                else if (height > 180 || shoe >= 44 || style === "transition") {
+                    sizeResult = '8.375" - 8.5"+';
+                    analysisResult = "Lu punya ukuran fisik yang tinggi/lebar atau suka main di medan bowl ekstrem. Ukuran lebar di atas 8.3-inch ngasih kestabilan penuh buat penempatan kaki lu biar aman saat dapet speed tinggi.";
+                    setupResult = "Rekomendasi Truck: Independent 149 / Venture 5.6 / Thunder 149. Roda: 54mm - 58mm.";
+                }
+                else {
+                    // Skema standar tengah (Tinggi 160-180 & Sepatu 40-43) didasarkan pada tipe track main
+                    if (style === "street") {
+                        sizeResult = '8.0" - 8.125"';
+                        analysisResult = "Ini racikan paling 'golden-ratio' buat street skater modern saat ini. Ukuran kaki lu pas banget dipadukan dengan deck lebar 8-inch-an karena pas di tengah, gak kemiringan tapi dapet kokohnya.";
+                        setupResult = "Rekomendasi Truck: Independent 139 / Venture 5.25 / Thunder 147. Roda: 51mm - 53mm.";
+                    } else {
+                        sizeResult = '8.25"';
+                        analysisResult = "Gaya main campuran (all-round) dipadu ukuran fisik ideal menuntut lu pakai ukuran 8.25. Papan ini gak kegedean buat street jinjit, tapi udah sangat mumpuni dan aman pas dibawa masuk ke ramp semen.";
+                        setupResult = "Rekomendasi Truck: Independent 144 / Venture 5.6 / Thunder 148. Roda: 52mm - 54mm.";
+                    }
+                }
+
+                // 3. Kembalikan struktur teks placeholder awal biar kalau dihitung ulang gak rusak
+                placeholderState.innerHTML = `
+            <i class="fa-solid fa-skull text-2xl text-zinc-800 animate-pulse"></i>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-400">Menunggu Input Data...</p>
+        `;
+
+                // 4. Sembunyikan loading, jebolin hasil rekomendasi asli ke UI
+                placeholderState.classList.add('hidden');
+                resultState.classList.remove('hidden');
+
+                recommendedSize.textContent = sizeResult;
+                analysisText.textContent = analysisResult;
+                setupText.textContent = setupResult;
+
+            }, 3200); // <-- Durasi nahan loading (1.2 detik)
+        }
+    </script>
+</body>
+
+</html>

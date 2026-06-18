@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.rubik-mono-one-regular {
+  font-family: "Rubik Mono One", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+body {
+    font-family: "Work Sans"
+}
+
+/* Ngereset semua elemen agar hitungan width/height akurat di semua browser */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Memastikan elemen form gak pakai font bawaan browser yang beda-beda */
+input, button, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.frame-texture {
+            /* 1. Atur ketebalan border luar */
+            border: 20px solid transparent; 
+
+            /* 2. Panggil gambar tekstur (misal tekstur kayu tua atau emas) */
+            /* Pastikan lu punya file gambarnya, misal 'img/textures/gold-frame.jpg' */
+            /* Kalau belum punya file-nya, sementara pakai URL sampel di bawah: */
+            border-image-source: url('https://www.transparenttextures.com/patterns/dark-wood.png'); 
+            
+            /* Ganti url di atas dengan file lu, misal: url('img/textures/frame-wood.jpg') */
+
+            /* 3. Atur potongan tekstur agar rapi di sudut (Pakai 'round' biar gak patah) */
+            border-image-slice: 30 round; 
+            border-image-repeat: round;
+
+            /* 4. Tambahan padding dalam biar foto gak mepet tekstur */
+            padding: 10px;
+            background-color: white; /* Warna dasar di balik foto */
+        }

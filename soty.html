@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boneless Skateboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+
+
+</head>
+
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col justify-between">
+
+    <nav class="bg-black backdrop-blur-md sticky top-0 z-50 shadow-2xl py-2">
+        <!-- CONTAINER UTAMA (Satu Baris Flex) -->
+        <div class="max-w-4xl mx-auto pl-1 flex flex-row items-center justify-between gap-4">
+
+            <!-- SISI KIRI: LOGO UTAMA JUMBO (Makan tempat full ke bawah) -->
+            <div class="flex items-center flex-shrink-0">
+                <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                    class="h-16 md:h-14 w-auto object-contain contrast-125" />
+            </div>
+
+            <!-- SISI KANAN: NUMPUK 2 TINGKAT (Medsos di atas, Search + Back di bawah) -->
+            <div class="flex flex-col pr-3 items-end gap-2 flex-grow max-w-md">
+
+                <!-- TINGKAT ATAS: LOGO MEDSOS -->
+                <div class="flex items-center gap-2 text-white text-lg">
+                    <!-- Penanda Kategori -->
+                    <span class="text-zinc-400 font-bold italic uppercase text-[10px] tracking-wider pr-1">/soty</span>
+
+                    <a href="#" class="hover:opacity-50 transition-opacity" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram italic font-black"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-50 transition-opacity" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube italic font-black"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-50 transition-opacity" aria-label="Twitter">
+                        <i class="fa-brands fa-x-twitter italic font-black"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-50 transition-opacity" aria-label="Email">
+                        <i class="fa-regular fa-envelope italic font-black"></i>
+                    </a>
+                </div>
+
+                <!-- TINGKAT BAWAH: SEARCH & TOMBOL KEMBALI (BERJEJER) -->
+                <div class="w-full flex flex-row items-center justify-end gap-2">
+                    <!-- Kotak Search -->
+                    <div
+                        class="flex items-center w-full max-w-[180px] h-6 border border-zinc-500 bg-white px-1.5 shadow-[2px_2px_0px_0px_rgba(255,255,255,0.1)]">
+                        <input type="text" placeholder="Search..."
+                            class="w-full bg-white text-black font-bold text-[9px] py-1 uppercase tracking-wider outline-none placeholder-zinc-400" />
+                    </div>
+
+                    <!-- Tombol Kembali -->
+                    <a href="index.html"
+                        class="flex items-center justify-center h-6 text-[10px] text-zinc-800 italic font-bold uppercase border border-zinc-500 px-2.5 bg-white hover:bg-zinc-200 transition-colors flex-shrink-0">
+                        &lt; back
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl bg-white w-full mx-auto p-4 pb-0 my-1">
+
+        <div class=" pb-4 mb-8">
+
+            <!--
+           <h1 class="text-md font-black tracking-tighter uppercase">Skater of the Year</h1> -->
+
+        </div>
+
+
+        <div
+            class="relative w-screen ml-[50%] -translate-x-[50%] -mt-20 mb-0 group bg-black pt-3 pb-1 px-0 md:px-16 lg:px-32 flex items-center justify-center">
+
+            <div
+                class="absolute top-[410px] left-[160px] md:left-20 bg-black text-white px-3 py-1 font-black text-sm uppercase tracking-widest z-20 border border-white/20">
+                <span class="text-[11px]" id="currentIndex">1</span>/<span id="totalSlides" class="text-[11px]">4</span>
+            </div>
+
+            <div
+                class="w-full h-full max-w-7xl bg-[url('img/texture/texture2.webp')] bg-cover bg-center p-2 md:p-8 shadow-2xl overflow-hidden">
+
+                <div class="w-full h-full border-4 border-black overflow-hidden bg-white">
+                    <div class="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth"
+                        id="sotySlider">
+
+                        <div class="w-full flex-shrink-0 snap-start relative">
+                            <img src="img/offtheyear/TYSHAWN-JONES.webp" alt="Tyshawn Jones SOTY 2022"
+                                class="w-full h-[60vh] md:h-[600px] lg:h-[700px] object-cover contrast-125" />
+                        </div>
+
+                        <div class="w-full flex-shrink-0 snap-start relative">
+                            <img src="img/offtheyear/MILES-SILVAS.jpg" alt="Miles Silvas SOTY 2023"
+                                class="w-full h-[50vh] md:h-[600px] lg:h-[700px] object-cover filter grayscale contrast-125" />
+                        </div>
+
+                        <div class="w-full flex-shrink-0 snap-start relative">
+                            <img src="img/offtheyear/NYJAH-HUSTON.jpg" alt="Nyjah Huston"
+                                class="w-full h-[60vh] md:h-[600px] lg:h-[700px] object-cover filter grayscale contrast-125" />
+                        </div>
+
+                        <div class="w-full flex-shrink-0 snap-start relative">
+                            <img src="img/offtheyear/SKATER-4.jpg" alt="Skater 4"
+                                class="w-full h-[60vh] md:h-[600px] lg:h-[700px] object-cover filter grayscale contrast-125" />
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button onclick="moveSlide(-1)"
+                class="absolute left-6 md:left-24 top-1/2 -translate-y-1/2 bg-black text-white w-12 h-12 font-black text-xl border-4 border-black hover:bg-zinc-800 hidden md:flex items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 z-30"
+                aria-label="Previous Slide">
+                ←
+            </button>
+            <button onclick="moveSlide(1)"
+                class="absolute right-6 md:right-24 top-1/2 -translate-y-1/2 bg-black text-white w-12 h-12 font-black text-xl border-4 border-black hover:bg-zinc-800 hidden md:flex items-center justify-center transition-opacity opacity-0 group-hover:opacity-100 z-30"
+                aria-label="Next Slide">
+                →
+            </button>
+        </div>
+
+        <style>
+            .scrollbar-none::-webkit-scrollbar {
+                display: none;
+            }
+
+            .scrollbar-none {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        </style>
+
+        <div class="relative w-screen ml-[50%] -translate-x-[50%] px-0 mx-auto space-y-0">
+            <div class="bg-white py-1 px-1">
+
+                <h2 class="text-[16px] font-black italic text-zinc-100 pl-2 uppercase bg-black mt-0">Tyshawn Jones</h2>
+                <p class="text-zinc-800 text-[11px] pt-1 pl-1 font-semibold">2x SOTY Winner (2018, 2022)</p>
+            </div>
+
+            <div class="pl-0 py-1 bg-white">
+                <p class="font-medium p-2 text-zinc-800 text-[12px] leading-relax">
+                    King of New York. Tyshawn dikenal dengan pop-nya yang sangat tinggi, gaya kasual di jalanan keras
+                    NY, dan kemampuannya melompati objek-objek ekstrem yang gak masuk akal.
+                </p>
+            </div>
+
+            <div class="p-2 font-medium bg-white space-y-0 leading-relax">
+                <div class="flex justify-between font-medium text-[12px] pb-0">
+                    <span class="text-zinc-800">Sponsor Utama</span>
+                    <span class="text-zinc-900">King Skateboards, Adidas</span>
+                </div>
+                <div class="flex justify-between text-[12px] pb-0">
+                    <span class="text-zinc-800">Hometown</span>
+                    <span class="text-zinc-900">Bronx, New York</span>
+                </div>
+                <div class="flex justify-between text-[12px]">
+                    <span class="text-zinc-800">Stance</span>
+                    <span class="">Regular</span>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-4 mt-auto">
+        <!-- CONTAINER UTAMA (Satu Baris Flex) -->
+        <div class="max-w-4xl mx-auto pl-4 pr-4 flex flex-row items-center justify-between gap-4">
+
+            <!-- SISI KIRI: COPYRIGHT / IDENTITAS BRAND -->
+            <div class="flex flex-col items-start justify-center flex-shrink-0">
+                <div class="flex items-center flex-shrink-0">
+                    <img src="img/logo/logo-boneless.webp" alt="BONELESS Logo"
+                        class="h-11 md:h-14 w-auto object-contain contrast-125" />
+                </div>
+                <span class="text-zinc-500 font-medium text-[9px] tracking-wide uppercase">© 2026 All Rights
+                    Reserved</span>
+            </div>
+
+            <!-- SISI KANAN: NUMPUK 2 TINGKAT (Mini Menu di atas, Kategori di bawah) -->
+            <div class="flex flex-col items-end gap-1 flex-grow max-w-md">
+
+                <!-- TINGKAT ATAS: MINI NAVIGASI LINKS -->
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                    <a href="news.html" class="hover:text-white transition-colors">News</a>
+                    <a href="history.html" class="hover:text-white transition-colors">Archive</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">HOF</a>
+                </div>
+                <div class="flex items-center gap-3 text-zinc-300 font-bold uppercase text-[10px] tracking-wider">
+                    <a href="index.html" class="hover:text-white transition-colors">video</a>
+                    <a href="news.html" class="hover:text-white transition-colors">skatepark</a>
+                    <a href="history.html" class="hover:text-white transition-colors">spot</a>
+                    <a href="hof.html" class="hover:text-white transition-colors">tool</a>
+                </div>
+
+
+                <!-- TINGKAT BAWAH: PENANDA SUB-KATEGORI -->
+                <div class="flex flex-row items-center justify-end">
+                    <span class="text-zinc-800 bg-white px-1 font-black italic uppercase text-[10px] tracking-widest">
+                        /skater off the week
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const slider = document.getElementById('sotySlider');
+        const currentIndexEl = document.getElementById('currentIndex');
+
+        function moveSlide(direction) {
+            const slideWidth = slider.clientWidth;
+            slider.scrollBy({
+                left: direction * slideWidth,
+                behavior: 'smooth'
+            });
+        }
+
+        slider.addEventListener('scroll', () => {
+            const slideWidth = slider.clientWidth;
+            const currentSlide = Math.round(slider.scrollLeft / slideWidth) + 1;
+            currentIndexEl.textContent = currentSlide;
+        });
+    </script>
+
+</body>
+
+</html>
